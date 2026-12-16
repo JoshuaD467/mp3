@@ -1,4 +1,8 @@
 from PIL import Image
-im = Image.open("artworks-J9QYLEzyGQZW2ZmW-kRG4KQ-t500x500.jpg")
+import tkinter as tk
 
-print(im.format, im.size, im.mode)
+size = (500,500)
+im = Image.open("artworks-J9QYLEzyGQZW2ZmW-kRG4KQ-t500x500.jpg")
+im.show(size)
+
+
