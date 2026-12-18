@@ -1,6 +1,37 @@
 from PIL import Image
 import tkinter as tk
 import pygame
+pygame.mixer.init()
+
+playlist = [
+    {
+        "title": "Santa Tell Me",
+        "artist": "Ariana Grande",
+        "song": "Ariana Grande - Santa Tell Me (Lyrics) (1).mp3",
+        "art": "santa tell me.jpg"
+    },
+    {
+        "title": "Last Christmas",
+        "artist": "Wham!",
+        "song": "Wham! - Last Christmas (Lyrics).mp3",
+        "art": "last christmas.jpg"
+    },
+    {
+        "title": "All I Want For Christmas Is You",
+        "artist": "Mariah Carey",
+        "song": "Mariah Carey - All I Want For Christmas Is You (Lyrics).mp3",
+        "art": "all i want for christmas is you.jpg"
+    }
+]
+
+def load_and_play(index):
+    album = playlist[index]
+    print(f"\nNow Playing: {album['title']} by {album['artist']}")
+
+    pygame.mixer.music.load(album['song'])
+    pygame.mixer.music.play()
+load_and_play()
+    
 
 choice = None
 while True:
@@ -29,7 +60,7 @@ while True:
 #load one song
 #play one song
 #change and play song 
-#connect 5 and 7
+#connect 6 and 7
 #short image
 #make a dictionary
 #song mp3 art png 
