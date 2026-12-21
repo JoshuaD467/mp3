@@ -21,41 +21,90 @@ playlist = [
         "artist": "Mariah Carey",
         "song": "Mariah Carey - All I Want For Christmas Is You (Lyrics).mp3",
         "art": "all i want for christmas is you.jpg"
+    },
+    {
+        "title": "Jingle Bell Rock",
+        "artist": "Bobby Helms",
+        "song": "Bobby Helms - Jingle Bell Rock (Lyrics).mp3",
+        "art": "jingle bell rock.jpg"
+    },
+    {
+        "title": "Santa Claus Is Coming To Town",
+        "artist": "Mariah Carey",
+        "song": "Mariah Carey - Santa Claus Is Coming To Town ( Lyrics Video ).mp3",
+        "art": "Santa Claus Is Coming to Town.jpg"
     }
 ]
 
-def load_and_play(index):
-    album = playlist[index]
-    print(f"\nNow Playing: {album['title']} by {album['artist']}")
-
-    pygame.mixer.music.load(album['song'])
+def Music_1():
+    im = Image.open("santa tell me.jpg")
+    im.show()
+    pygame.init()
+    pygame.mixer.music.load("Ariana Grande - Santa Tell Me (Lyrics) (1).mp3")
     pygame.mixer.music.play()
-load_and_play()
-    
+    while pygame.mixer.music.get_busy():
+        pygame.time.Clock().tick(10)
+        break
+Music_1()
 
-choice = None
-while True:
-    choice = input("What song do you want to listen to? 1,2,: ")
-    if choice == '1':
-        size = (500,500)
-        im = Image.open("artworks-J9QYLEzyGQZW2ZmW-kRG4KQ-t500x500.jpg")
-        im.show(size)
-        pygame.init()
-        pygame.mixer.music.load("Wham_-_Last_Christmas_Lyrics.mp3")
-        pygame.mixer.music.play()
-        while pygame.mixer.music.get_busy():          
-            pygame.time.Clock().tick(10)
-    if choice == '2':
-        size = (1000,1000)
-        im = Image.open("images.jpg")
-        im.show(size)
-        pygame.init()
-        pygame.mixer.music.load("Ariana Grande - Santa Tell Me (Lyrics).mp3")
-        pygame.mixer.music.play()
-        while pygame.mixer.music.get_busy():          
-            pygame.time.Clock().tick(10)
+def Music_2():
+    im = Image.open("last christmas.jpg")
+    im.show()
+    pygame.init()
+    pygame.mixer.music.load("Wham! - Last Christmas (Lyrics).mp3")
+    pygame.mixer.music.play()
+    while pygame.mixer.music.get_busy():
+        pygame.time.Clock().tick(10)
+        break
+Music_1()
 
+def Music_3():
+    im = Image.open("all i want for christmas is you.jpg")
+    im.show()
+    pygame.init()
+    pygame.mixer.music.load("Mariah Carey - All I Want For Christmas Is You (Lyrics).mp3")
+    pygame.mixer.music.play()
+    while pygame.mixer.music.get_busy():
+        pygame.time.Clock().tick(10)
+        break
+Music_3()
 
+def Music_4():
+    im = Image.open("jingle bell rock.jpg")
+    im.show()
+    pygame.init()
+    pygame.mixer.music.load("Bobby Helms - Jingle Bell Rock (Lyrics).mp3")
+    pygame.mixer.music.play()
+    while pygame.mixer.music.get_busy():
+        pygame.time.Clock().tick(10)
+        break
+Music_4()
+
+def Music_5():
+    im = Image.open("Santa Claus Is Coming to Town.jpg")
+    im.show()
+    pygame.init()
+    pygame.mixer.music.load("Mariah Carey - Santa Claus Is Coming To Town ( Lyrics Video ).mp3")
+    pygame.mixer.music.play()
+    while pygame.mixer.music.get_busy():
+        pygame.time.Clock().tick(10)
+        break
+Music_5()
+
+window = tk.Tk()
+window.geometry("625x300")
+
+button1 = tk.Button(window, text="Santa Tell Me", command=Music_1)
+button1.pack(side="left")
+button2 = tk.Button(window, text="Last Chisrtmas", command=Music_2)
+button2.pack(side="left")
+button3 = tk.Button(window, text="All I Want For Christmas Is You", command=Music_3)
+button3.pack(side="left")
+button4 = tk.Button(window, text="Jingle Bell Rock", command=Music_4)
+button4.pack(side="left")
+button5 = tk.Button(window, text="Santa Claus Is Coming To Town", command=Music_5)
+button5.pack(side="left")
+window.mainloop()
 
 #load one song
 #play one song
@@ -64,3 +113,5 @@ while True:
 #short image
 #make a dictionary
 #song mp3 art png 
+
+
