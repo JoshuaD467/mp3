@@ -45,7 +45,6 @@ def Music_1():
     while pygame.mixer.music.get_busy():
         pygame.time.Clock().tick(10)
         break
-Music_1()
 
 def Music_2():
     im = Image.open("last christmas.jpg")
@@ -56,7 +55,6 @@ def Music_2():
     while pygame.mixer.music.get_busy():
         pygame.time.Clock().tick(10)
         break
-Music_1()
 
 def Music_3():
     im = Image.open("all i want for christmas is you.jpg")
@@ -67,7 +65,6 @@ def Music_3():
     while pygame.mixer.music.get_busy():
         pygame.time.Clock().tick(10)
         break
-Music_3()
 
 def Music_4():
     im = Image.open("jingle bell rock.jpg")
@@ -78,7 +75,6 @@ def Music_4():
     while pygame.mixer.music.get_busy():
         pygame.time.Clock().tick(10)
         break
-Music_4()
 
 def Music_5():
     im = Image.open("Santa Claus Is Coming to Town.jpg")
@@ -89,10 +85,16 @@ def Music_5():
     while pygame.mixer.music.get_busy():
         pygame.time.Clock().tick(10)
         break
-Music_5()
+
+def Pause(): 
+    pygame.mixer.music.pause()
+
+def Unpause():
+    pygame.mixer.music.unpause()
 
 window = tk.Tk()
-window.geometry("625x300")
+window.title("Music Player")
+window.geometry("850x300")
 
 button1 = tk.Button(window, text="Santa Tell Me", command=Music_1)
 button1.pack(side="left")
@@ -104,6 +106,10 @@ button4 = tk.Button(window, text="Jingle Bell Rock", command=Music_4)
 button4.pack(side="left")
 button5 = tk.Button(window, text="Santa Claus Is Coming To Town", command=Music_5)
 button5.pack(side="left")
+button6 = tk.Button(window, text="Pause", command=Pause)
+button6.pack(side="left")
+button7 = tk.Button(window, text="Unpause", command=Unpause)
+button7.pack(side="left")
 window.mainloop()
 
 #load one song
