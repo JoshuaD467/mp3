@@ -1,4 +1,4 @@
-from PIL import Image
+from PIL import Image, ImageTk
 import tkinter as tk
 import pygame
 pygame.mixer.init()
